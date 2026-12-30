@@ -2,6 +2,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  base: process.env.PUBLIC_URL || './',
+  base: './',
   plugins: [react()],
+  preview: {
+    allowedHosts: ['eleven-pugs-check-sscm.loca.lt'],
+  },
 });
