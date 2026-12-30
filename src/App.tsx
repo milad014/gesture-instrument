@@ -95,7 +95,6 @@ function App() {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 1280, height: 720 }, audio: false });
       streamRef.current = stream;
-      if (videoRef.current) { videoRef.current.srcObject = stream; await videoRef.current.play(); }
       const vision = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22/wasm');
       landmarkerRef.current = await HandLandmarker.createFromOptions(vision, {
         baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'GPU' },
@@ -113,6 +112,12 @@ function App() {
     landmarkerRef.current?.close(); landmarkerRef.current = null;
     stopNote(); setCameraOn(false); setHands([initialHand, initialHand]);
   }, [stopNote]);
+
+  useEffect(() => {
+    if (!cameraOn || !videoRef.current || !streamRef.current) return;
+    videoRef.current.srcObject = streamRef.current;
+    void videoRef.current.play().catch(cause => setError(cause instanceof Error ? cause.message : 'Camera preview could not start.'));
+  }, [cameraOn]);
 
   useEffect(() => {
     if (!cameraOn) return;

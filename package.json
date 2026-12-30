@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "cp node_modules/spessasynth_lib/dist/spessasynth_processor.min.js public/spessasynth_processor.min.js && tsc -b && vite build",
+    "build": "cp node_modules/spessasynth_lib/dist/spessasynth_processor.min.js public/spessasynth_processor.min.js && tsc -b && PUBLIC_URL=./ vite build",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
