@@ -48,3 +48,7 @@ npm run build
 ## License
 
 Project code: MIT. Third-party model assets and dependencies retain their respective licenses.
+
+## Audio sample sources and attribution
+
+Piano, violin, and cello samples are loaded from the `nbrosowsky/tonejs-instruments` project. Its upstream repository identifies the samples as CC BY 3.0. See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for the upstream sample-source information and attribution details. The sample files are hosted by the upstream project and are fetched by the browser when an instrument is selected.
